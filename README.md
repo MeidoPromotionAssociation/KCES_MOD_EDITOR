@@ -2,7 +2,7 @@
 
 [Disclaimer/How to Dev/Credit/KISS Rule](#how-to-dev)
 
-[![Github All Releases](https://img.shields.io/github/downloads/MeidoPromotionAssociation/KCES_MOD_EDITOR/total.svg)]() [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MeidoPromotionAssociation/KCES_MOD_EDITOR)
+[![Github All Releases](https://img.shields.io/github/downloads/MeidoPromotionAssociation/KCES_MOD_EDITOR/total.svg)]() [![Ask DeepWiki](https://img.shields.io/badge/Ask_DeepWiki-blue)](https://deepwiki.com/MeidoPromotionAssociation/KCES_MOD_EDITOR)
 
 # English
 
@@ -136,7 +136,7 @@ Releases: [https://github.com/MeidoPromotionAssociation/KCES_MOD_EDITOR/releases
 
 ### FAQ
 
-- I want to process files in batches
+- - I would like to process files in bulk / I would like to have an AI/LLM process files
     - Please use [MeidoSerialization](https://github.com/MeidoPromotionAssociation/MeidoSerialization)
 
 - I want to export to a plain text file
@@ -297,7 +297,7 @@ kces-mod-editor://open?path=D%3A%5Cmods%5Cexample.menuassets
 
 ### 常见问题
 
-- 我希望批量处理文件
+- 我希望批量处理文件/我希望让 AI/LLM 处理文件
     - 请使用 [MeidoSerialization](https://github.com/MeidoPromotionAssociation/MeidoSerialization)
 
 - 我希望导出为纯文本文件
@@ -461,7 +461,7 @@ Releasesからダウンロードしてください：[https://github.com/MeidoPr
 
 ### よくある質問
 
-- ファイルを一括処理したい
+- - ファイルを一括処理したい／AI・LLMにファイルを処理させたい
     - [MeidoSerialization](https://github.com/MeidoPromotionAssociation/MeidoSerialization) をご利用ください。
 
 - プレーンテキストファイルにエクスポートしたい
