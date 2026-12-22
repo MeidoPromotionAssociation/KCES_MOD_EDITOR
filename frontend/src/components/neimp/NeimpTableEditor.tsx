@@ -385,7 +385,9 @@ const NeimpTableEditor: React.FC<NeimpTableEditorProps> = ({
                                     display: "flex",
                                     height: HeaderHeight,
                                     width: totalWidth,
-                                    background: token.colorFillAlter,
+                                    // colorFillAlter 是半透明填充，吸顶后会透出下面滚动的行；
+                                    // 叠在不透明的 colorBgContainer 上，保持原观感的同时让表头不透明
+                                    background: `linear-gradient(${token.colorFillAlter}, ${token.colorFillAlter}), ${token.colorBgContainer}`,
                                     fontWeight: 500,
                                 }}
                             >
