@@ -1,5 +1,5 @@
-github.com/MeidoPromotionAssociation/MeidoSerialization/v2 v2.6.0 h1:31KRC4lgBK4qevQ/FLw5upAU3JWcTauWN0oS2xezhso=
-github.com/MeidoPromotionAssociation/MeidoSerialization/v2 v2.6.0/go.mod h1:E57hrB94shfR5ofR+4z8i4gghNudoWx83oe+neOBkgg=
+github.com/MeidoPromotionAssociation/MeidoSerialization/v2 v2.6.1 h1:vABDWFoLw3bjvuw1FP5DM2AeOZ4LixyYS4WSkeWL1M0=
+github.com/MeidoPromotionAssociation/MeidoSerialization/v2 v2.6.1/go.mod h1:s3tvRhb0Zx2uNre9PqLCzPoGqOEJGBFB56ENYo9XdVI=
 github.com/coder/websocket v1.8.17 h1:nA5x7JVYEZI8GU0EG97skw9fhLA7pmsODOSM8En1JdU=
 github.com/coder/websocket v1.8.17/go.mod h1:slZlZ2RCpBuY7SoXP2ua+STdhFHqyi8S9HbNrP06H18=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
