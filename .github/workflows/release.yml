@@ -133,10 +133,60 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  # Linux arm64 是 CGO 构建（GTK4 + WebKitGTK），在 amd64 runner 上没法交叉编译，
+  # 所以单独在 GitHub 的 arm64 runner 上原生构建
+  # The Linux arm64 build is a CGO build (GTK4 + WebKitGTK) that cannot be cross-compiled on
+  # an amd64 runner, so it runs natively on GitHub's arm64 runner instead
+  build-linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          # 不把 token 存进 .git/config，编译过程中的代码就读不到它
+          # Keep the token out of .git/config, so code running during the build cannot read it
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+
+      - name: Install pnpm
+        run: curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=next-12 sh -
+
+      # 只需要 GTK4 + WebKitGTK，不需要 nsis（Windows 安装器由另一个 job 打）
+      # Only GTK4 + WebKitGTK are needed, nsis is not (the Windows installer is built by the other job)
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev libsoup-3.0-dev libx11-dev pkg-config
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v3)
+
+      - name: Build Linux arm64 Binary
+        run: |
+          wails3 task linux:build
+          mv "bin/${APP_NAME}" "bin/${APP_NAME}-linux-arm64"
+
+      - name: Upload arm64 Binary
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-binaries-arm64
+          path: bin/${{ env.APP_NAME }}-linux-arm64
+          retention-days: 1
+          if-no-files-found: error
+
   # 只有这个 job 拿到写权限，它不编译任何东西，只生成正文并调用 gh 发布
   # Only this job holds write access, it builds nothing and merely renders the body and calls gh
   publish:
-    needs: build
+    needs: [build, build-linux-arm64]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -163,6 +213,12 @@ jobs:
           name: release-binaries
           path: dist
 
+      - name: Download arm64 Binary
+        uses: actions/download-artifact@v7
+        with:
+          name: release-binaries-arm64
+          path: dist
+
       - name: Generate Release Notes
         env:
           TAG: ${{ needs.build.outputs.tag }}
@@ -183,6 +239,7 @@ jobs:
             "dist/${APP_NAME}-amd64-installer.exe"
             "dist/${APP_NAME}.exe"
             "dist/${APP_NAME}-linux-amd64"
+            "dist/${APP_NAME}-linux-arm64"
           )
           # release 已存在时更新它，便于手动重跑同一个 tag
           # Update the release when it already exists, so the same tag can be re-run manually
